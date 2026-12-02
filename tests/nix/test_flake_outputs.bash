@@ -26,12 +26,18 @@ if [ "$ci_test_command" != "$EXPECTED_CI_TEST_COMMAND" ]; then
 fi
 printf 'PASS GitHub CI Test command: %s\n' "$ci_test_command"
 
-# Resolve through Git-aware Nix metadata so ignored build caches never enter
-# the source snapshot. Evaluating a plain working-directory path would copy them.
+# Resolve through Git-aware Nix so ignored build caches never enter the snapshot.
+# Metadata may name a lazy source that is not yet present in the local store.
 flake_metadata=$(nix flake metadata --json --no-update-lock-file "$FLAKE_REF" 2>/dev/null) || {
 	printf 'FAIL flake metadata could not be evaluated without updating the lock\n' >&2; exit 1;
 }
-source_path=$(jq -er '.path | select(type == "string" and startswith("/nix/store/"))' <<< "$flake_metadata") || exit 1
+flake_archive=$(nix flake archive --json --no-update-lock-file "$FLAKE_REF") || {
+	printf 'FAIL flake source could not be materialized without updating the lock\n' >&2; exit 1;
+}
+source_path=$(jq -er '.path | select(type == "string" and startswith("/nix/store/"))' <<< "$flake_archive") || exit 1
+if [ "$source_path" != "$(jq -er '.path' <<< "$flake_metadata")" ]; then
+	printf 'FAIL flake source changed while resolving the contract snapshot\n' >&2; exit 1
+fi
 contract=$(DIFZ_FLAKE_SNAPSHOT="$source_path" nix eval --impure --json --no-update-lock-file \
 	--file "$ROOT_DIR/tests/nix/flake_contracts.nix" \
 	--apply 'query: query { source = builtins.getEnv "DIFZ_FLAKE_SNAPSHOT"; }' 2>/dev/null) || {
