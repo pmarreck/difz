@@ -36,3 +36,30 @@ The preflight reads the kernel's page count, validates the page size and avoids
 overflow when comparing bytes. Failure to inspect usage fails closed. This
 does not change the documented quantity to RSS or establish native ARM64 kernel
 limit enforcement through QEMU. The Darwin defect remains open.
+
+
+On 2026-11-26, the owner approved the exact reviewed one-shot macOS
+self-observation probe, including transfer, hash/signature verification and
+private scratch/root cleanup. The accepted residual risk is a best-effort
+five-second alarm without a hard memory or time boundary. The probe observes
+only its own kernel identity and memory and allocates no test payload. Approval
+covers one invocation, without a trust bypass or automatic retry; broader
+native runner and memory-ceiling qualification remain separate. Execution and
+actual kernel observations are pending.
+
+
+The one-shot probe approval is independent of the CI activation pilot. The
+reviewed probe invokes no CI job or system switch and has no CI-completion
+precondition. An additional coordinator-imposed sequencing restriction was
+removed; all of the probe's original transfer, signature, identity, private-path
+and single-invocation requirements remain unchanged.
+
+Review of the received evidence completed on 2026-12-02. The original contract
+explicitly disclosed an unsigned Nix artifact and existing trusted-user import;
+the reported copy succeeded under unchanged policy, with matching hashes and
+successful strict native Apple verification. An additional Nix publisher
+signature-count requirement was not part of that contract. Its result remains
+recorded as the disclosed absence of publisher signatures. Continuation was
+requested with all original checks, fresh preflight and the original one-shot
+limit. Delivery is currently durable-only because the infrastructure session is
+not loaded. No native invocation or memory-ceiling qualification is claimed.

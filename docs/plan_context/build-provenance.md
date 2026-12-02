@@ -213,3 +213,44 @@ being prepared from that baseline, retaining the reviewed bounded provenance
 and difz-only pilot while preserving the running admission and webhook behavior.
 That replacement requires its own complete host-pin checks, source correspondence
 and activation review. The mixed candidate is not an approved deployment route.
+
+
+On 2026-11-26, the owner approved the exact reviewed CI-only activation pilot
+and scoped qualification. The single-operator window excludes other CI control
+actions and system switches. The operation changes only the two reviewed
+worker definitions, preserves resource limits, allows up to ten minutes of
+natural quiescence, and must abort on state drift. Infrastructure owns execution;
+activation and qualification results are still pending. This approval does not
+mark the provenance PLAN item complete.
+
+
+The approved CI candidate became both current system and boot profile, but
+activation did not complete. An unrelated user-unit failure and a preexisting
+mail-service ordering deadlock blocked system-target completion. Admission
+remains held, and qualification is incomplete. Infrastructure is investigating
+a minimal recovery under sole-operator ownership; no second switch, rollback
+or admission reopening is authorized merely by this partial state.
+
+The infrastructure follow-up reports that owner-approved recovery completed on
+2026-11-26: the deadlocked pending mail reload jobs were canceled after private
+backups, the original switch exited 4 due the known user-unit failure, and the
+owned original admission state was restored after inspecting completed action
+identities and actual units. CI resumed and an exact commit in another project
+passed. This supersedes the earlier held-admission status; it does not establish
+a clean pilot result or complete difz's own provenance qualification. The old
+cancellation request is obsolete and must not be repeated.
+
+Read-only qualification on 2026-12-02 found a current deployment gap. The
+exact-commit CI run for `56c8c41998b32a0a4ec3a3da643e1b2a5f51d096`
+invoked ordinary target builds without provenance preparation or an input
+override. The actual packaged worker contained no provenance references,
+although the infrastructure source checkout contained the newer handoff.
+The retained product manifest reported `available=false`, `reason=not-captured`;
+its executable independently printed `BUILD=unavailable DIRTY=unknown`.
+The committed opt-in marker was intact. Complete ancestry through this source
+counts 226 commits, so successful capture should produce `r226-56c8c4` with a
+matching full source-bound record. This observation does not establish when or
+why deployment diverged. Infrastructure received the exact worker, run and
+artifact identities for a scoped repair review; no further switch, cancellation
+or trust change was performed. Exact-commit CI success alone cannot close the
+provenance item while that record is unavailable.
